@@ -1,0 +1,30 @@
+[package]
+name = "cutter-rs"
+version = "4.0.0"
+edition = "2021"
+description = "GridCutter — comic panel / storyboard grid splitter (Rust + egui)"
+license = "MIT"
+readme = "README.md"
+
+[[bin]]
+name = "cutter-rs"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.31", default-features = true }
+egui = "0.31"
+egui_extras = { version = "0.31", features = ["image"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp", "tiff"] }
+rfd = "0.15"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+directories = "5"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
